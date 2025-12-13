@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Scanner;
 
-public class Trainer extends Person implements Identifiable<Trainer>, Nameable<Trainer> {
+public class Trainer extends Person implements Identifiable<Trainer>, Nameable<Trainer>, Comparable<Trainer> {
     private final HashSet<String> expertise = new HashSet<>();
 
     public void setExpertise() {
@@ -67,5 +67,10 @@ public class Trainer extends Person implements Identifiable<Trainer>, Nameable<T
             return 0;
         }
         return 1;
+    }
+
+    @Override
+    public int compareTo(Trainer o) {
+        return Integer.compare(this.getId(),o.getId());
     }
 }

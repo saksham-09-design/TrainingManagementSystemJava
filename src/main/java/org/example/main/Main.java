@@ -6,15 +6,15 @@ import org.example.course.InPersonCourse;
 import org.example.course.OnlineCourse;
 import org.example.entities.Student;
 import org.example.entities.Trainer;
-
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.TreeSet;
 
 public class Main {
     private static final ArrayList<OnlineCourse> ocsList = new ArrayList<>();
     private static final ArrayList<InPersonCourse> ipcList = new ArrayList<>();
-    private static final ArrayList<Student> sList = new ArrayList<>();
-    private static final ArrayList<Trainer> tList = new ArrayList<>();
+    private static final TreeSet<Student> sList = new TreeSet<>();
+    private static final TreeSet<Trainer> tList = new TreeSet<>();
     private static final ArrayList<Enrollments> eList = new ArrayList<>();
 
     public static void addCourse(int type){
@@ -117,7 +117,8 @@ public class Main {
 
     public static void searchTrainer(int id){
         Trainer t = new Trainer();
-        int tr = t.searchById(tList,id);
+        ArrayList<Trainer> list = new ArrayList<>(tList);
+        int tr = t.searchById(list,id);
         if(tr==0){
             System.out.println("Trainer Not Found");
         }
@@ -125,7 +126,8 @@ public class Main {
 
     public static void searchTrainer(String name){
         Trainer t = new Trainer();
-        int tr = t.searchByName(tList, name);
+        ArrayList<Trainer> list = new ArrayList<>(tList);
+        int tr = t.searchByName(list, name);
         if(tr==0){
             System.out.println("Trainer Not Found");
         }
@@ -165,7 +167,8 @@ public class Main {
 
     public static void searchStudent(int id){
         Student t = new Student();
-        int tr = t.searchById(sList,id);
+        ArrayList<Student> list = new ArrayList<>(sList);
+        int tr = t.searchById(list,id);
         if(tr==0){
             System.out.println("Student Not Found");
         }
@@ -173,7 +176,8 @@ public class Main {
 
     public static void searchStudent(String name){
         Student t = new Student();
-        int tr = t.searchByName(sList, name);
+        ArrayList<Student> list = new ArrayList<>(sList);
+        int tr = t.searchByName(list, name);
         if(tr==0){
             System.out.println("Student Not Found");
         }

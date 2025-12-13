@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Scanner;
 
 
-public class Student extends Person implements Identifiable<Student>, Nameable<Student> {
+public class Student extends Person implements Identifiable<Student>, Nameable<Student>, Comparable<Student>{
     private final HashSet<String> skills = new HashSet<>();
     private final HashSet<String> coursesEnrolled = new HashSet<>();
 
@@ -76,5 +76,10 @@ public class Student extends Person implements Identifiable<Student>, Nameable<S
             return 0;
         }
         return 1;
+    }
+
+    @Override
+    public int compareTo(Student o) {
+        return Integer.compare(this.getId(),o.getId());
     }
 }
