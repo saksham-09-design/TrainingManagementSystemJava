@@ -1,7 +1,6 @@
 # 🎓 Training Management System 🎓
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 A simple, command-line based Training Management System built with Java. This application allows for the management of courses, trainers, students, and enrollments in a training program.
 
@@ -23,8 +22,6 @@ A simple, command-line based Training Management System built with Java. This ap
 ### Prerequisites
 
 *   Java Development Kit (JDK) 8 or higher.
-*   Python 3.x
-*   `pyautogui` Python library (`pip install pyautogui`)
 
 ### Running the Application
 
@@ -95,6 +92,4 @@ The `automate_input.py` script is provided to test the application's functionali
 ## 🛠️ Technologies Used
 
 *   **Java:** Core application logic.
-*   **Python:** For the automation script.
-*   **PyAutoGUI:** For simulating keyboard input in the automation script.
 ---
