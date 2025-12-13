@@ -80,6 +80,6 @@ public class Student extends Person implements Identifiable<Student>, Nameable<S
 
     @Override
     public int compareTo(Student o) {
-        return Integer.compare(this.getId(),o.getId());
+        return this.getName().compareTo(o.getName());
     }
 }

@@ -71,6 +71,6 @@ public class Trainer extends Person implements Identifiable<Trainer>, Nameable<T
 
     @Override
     public int compareTo(Trainer o) {
-        return Integer.compare(this.getId(),o.getId());
+        return this.getName().compareTo(o.getName());
     }
 }
