@@ -10,8 +10,6 @@ import java.util.Map;
 import java.util.Scanner;
 
 public class InPersonCourse extends Course implements Identifiable<InPersonCourse>, Nameable<InPersonCourse> {
-
-    private final String type = "In Person Course";
     private String loc = "";
 
 
@@ -58,7 +56,7 @@ public class InPersonCourse extends Course implements Identifiable<InPersonCours
 
     @Override
     public String toString(){
-        StringBuilder s = new StringBuilder();
+        StringBuilder s;
         s = new StringBuilder("Course Code: " + this.getCourseCode() + "\nCourse Title: " + this.getTitle());
         s.append("\nCourse Type: In Person Course \nCourse Location: ").append(this.loc);
         s.append("\n==========Course Modules==========\n");

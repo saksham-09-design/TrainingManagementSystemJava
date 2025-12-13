@@ -10,15 +10,11 @@ import java.util.Scanner;
 public class Trainer extends Person implements Identifiable<Trainer>, Nameable<Trainer> {
     private final HashSet<String> expertise = new HashSet<>();
 
-    public HashSet<String> getExpertise() {
-        return expertise;
-    }
-
     public void setExpertise() {
         Scanner sc = new Scanner(System.in);
         System.out.println("----------Enter the Expertise----------");
         System.out.println("----------Input 0 When Done----------");
-        String exp = "";
+        String exp;
         do{
             System.out.print("Enter Expertise(0 When Done): ");
             exp = sc.nextLine();

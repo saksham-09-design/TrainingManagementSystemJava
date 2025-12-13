@@ -15,15 +15,8 @@ public class Sessions {
         return sessionDT;
     }
 
-    public void setSessionDT(Date sessionDT) {
-        this.sessionDT = sessionDT;
-    }
-
     public String getSessionTopic() {
         return sessionTopic;
     }
 
-    public void setSessionTopic(String sessionTopic) {
-        this.sessionTopic = sessionTopic;
-    }
 }

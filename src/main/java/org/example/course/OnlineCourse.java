@@ -53,7 +53,7 @@ public class OnlineCourse extends Course implements Identifiable<OnlineCourse>, 
 
     @Override
     public String toString(){
-        StringBuilder s = new StringBuilder();
+        StringBuilder s;
         s = new StringBuilder("Course Code: " + this.getCourseCode() + "\nCourse Title: " + this.getTitle());
         s.append("\nCourse Type: Online Course \nCourse Location: ").append(this.loc);
         s.append("\n==========Course Modules==========\n");

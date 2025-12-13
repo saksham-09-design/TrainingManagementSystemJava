@@ -3,7 +3,14 @@ package org.example.course;
 import java.util.*;
 
 public abstract class Course {
-    private Scanner sc = new Scanner(System.in);
+    private final Scanner sc = new Scanner(System.in);
+    private int courseCode;
+    private String title;
+    private final ArrayList<Modules> modules = new ArrayList<>();
+    private final TreeMap<Date,Sessions> sessions = new TreeMap<>();
+    private static int noOfStudent = 0;
+
+
     public String getTitle() {
         return title;
     }
@@ -20,21 +27,23 @@ public abstract class Course {
         return sessions;
     }
 
-    private int courseCode;
-    private String title;
-    private final ArrayList<Modules> modules = new ArrayList<>();
-    private final TreeMap<Date,Sessions> sessions = new TreeMap<>();
+    public static int getNoOfStudent() {
+        return noOfStudent;
+    }
 
+    public static void increaseNoOfStudent(){
+        Course.noOfStudent += 1;
+    }
 
     public void setCourseCode() {
-        System.out.println("Enter the Course Code: ");
+        System.out.print("Enter the Course Code: ");
         this.courseCode = sc.nextInt();
         sc.nextLine();
     }
 
 
     public void setTitle() {
-        System.out.println("Enter the Course Title: ");
+        System.out.print("Enter the Course Title: ");
         this.title = sc.nextLine();
         
     }
@@ -42,9 +51,9 @@ public abstract class Course {
     public void setModules() {
         
         System.out.println("----------Enter the Modules----------");
-        String t = "";
-        String d = "";
-        String ch = "";
+        String t;
+        String d;
+        String ch;
         do{
             System.out.print("Enter The Name: ");
             t = sc.nextLine();
@@ -52,7 +61,7 @@ public abstract class Course {
             d = sc.nextLine();
             Modules m = new Modules(t,d);
             modules.add(m);
-            System.out.print("Add another Module? (Y/N)");
+            System.out.print("Add another Module? (Y/N): ");
             ch = sc.nextLine();
         } while(ch.equalsIgnoreCase("y"));
         
@@ -61,9 +70,9 @@ public abstract class Course {
     public void setSessions() {
         
         System.out.println("----------Enter the Sessions----------");
-        Date s = new Date();
-        String t = "";
-        String ch = "";
+        Date s;
+        String t;
+        String ch;
         do{
             System.out.print("Enter the Topic: ");
             t = sc.nextLine();
@@ -79,10 +88,9 @@ public abstract class Course {
             s = calender.getTime();
             Sessions s1 = new Sessions(s,t);
             sessions.put(s,s1);
-            System.out.print("Add another Session? (Y/N)");
+            System.out.print("Add another Session? (Y/N): ");
             ch = sc.nextLine();
         }while(ch.equalsIgnoreCase("y"));
-
         
     }
 

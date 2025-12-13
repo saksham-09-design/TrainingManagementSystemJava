@@ -2,7 +2,6 @@ package org.example.entities;
 
 import org.example.interfaces.Identifiable;
 import org.example.interfaces.Nameable;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Scanner;
@@ -12,40 +11,22 @@ public class Student extends Person implements Identifiable<Student>, Nameable<S
     private final HashSet<String> skills = new HashSet<>();
     private final HashSet<String> coursesEnrolled = new HashSet<>();
 
-    public HashSet<String> getSkills() {
-        return skills;
-    }
-
     public void setSkills() {
         Scanner sc = new Scanner(System.in);
         System.out.println("----------Enter the Skills----------");
         System.out.println("----------Input 0 When Done----------");
-        String skill = "";
+        String skill;
         do{
-            System.out.print("Enter Skill: ");
+            System.out.print("Enter Skill(0 When Done): ");
             skill = sc.nextLine();
-            if(skill.equalsIgnoreCase("0")) {
+            if(!skill.equalsIgnoreCase("0")) {
                 skills.add(skill);
             }
         } while(!skill.equalsIgnoreCase("0"));
     }
 
-    public HashSet<String> getCoursesEnrolled() {
-        return coursesEnrolled;
-    }
-
-    public void setCoursesEnrolled() {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("----------Enter the Courses----------");
-        System.out.println("----------Input 0 When Done----------");
-        String course = "";
-        do{
-            System.out.print("Enter Course: ");
-            course = sc.nextLine();
-            if(course.equalsIgnoreCase("0")) {
-                coursesEnrolled.add(course);
-            }
-        } while(!course.equalsIgnoreCase("0"));
+    public void setCoursesEnrolled(String course) {
+        coursesEnrolled.add(course);
     }
 
     @Override
@@ -87,6 +68,7 @@ public class Student extends Person implements Identifiable<Student>, Nameable<S
             if(s.getId()==id){
                 System.out.println("----------Student Found----------");
                 System.out.println(s);
+                isNotFound = false;
                 break;
             }
         }
